@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vanilla-demo</title>
+    <style>
+        /* Styling του ίδιου του dialog */
+        dialog {
+            border: none;
+            border-radius: 8px;
+            padding: 24px;
+            max-width: 400px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Styling του backdrop (μόνο με showModal) */
+        dialog::backdrop {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+        }
+    </style>
+</head>
+<body>
+<button id="openBtn">Άνοιξε Modal</button>
+
+<dialog id="expenseDialog">
+    <h2>Νέο έξοδο</h2>
+    <p>Αυτό είναι ένα native HTML dialog!</p>
+    <p>Δοκίμασε να πατήσεις ESC ή TAB.</p>
+    <button id="closeBtn"> Κλείσιμο </button>
+
+</dialog>
+
+<script>
+    const dialog = document.getElementById('expenseDialog');
+    const openBtn = document.getElementById('openBtn');
+    const closeBtn = document.getElementById('closeBtn');
+
+    openBtn.addEventListener('click', () => {
+        dialog.showModal(); // ✅ Modal mode
+    });
+
+    closeBtn.addEventListener('click', () => {
+        dialog.close();
+    });
+
+    // Bonus: Listen για το cancel event (ESC key)
+    dialog.addEventListener('cancel', (e) => {
+        console.log('User pressed ESC!');
+        // Μπορείς να κάνεις e.preventDefault() αν θέλεις να μπλοκάρεις το κλείσιμο
+    });
+</script>
+</body>
+</html>
